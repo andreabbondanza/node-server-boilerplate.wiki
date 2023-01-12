@@ -105,3 +105,86 @@ export class AuthController extends Controller {
   }
 }
 ```
+
+## Create and register an endpoint
+
+Like said before, create an endpoint it's very easy, lets see:
+
+```typescript
+/**
+     * We are inside a Controller
+     * @returns
+     */
+    public getEmail(): Route
+    {
+      // we register the endpoint and return the Route Object
+        return this._registerEndpoint(
+            "/checkmail/:email",
+            ["public"]).endpoint(
+                async (req, res) =>
+                {
+                    const response: IStandardResponse<any> = initSR();
+                    try
+                    {
+                        const mail = req.params.email;
+                        const aservice = this.initService<AuthService>(new AuthService());
+                        const user = await aservice.getAuthByEmail(mail);
+                        if (user)
+                        {
+                            response.Message = "Email già presente";
+                            response.Data = true;
+                            res.send(response);
+                        }
+                        else
+                        {
+                            response.Data = false;
+                            res.status(200).send(response);
+                        }
+                    } catch (err)
+                    {
+                        this.log.fileLog(JSON.stringify(err));
+                        response.Error.Desc = (err as any).message;
+                        res.status(500).send(response);
+                    }
+                }).route;
+    }
+```
+
+You can see in the code that to register our endpoint we use the function `_registerEndpoint`.
+This function accepts 3 arguments:
+
+- The path;
+- The roles (we will speak about this when we will talk about auth via the middleware);
+- The method (default is `get` ).
+
+This function return an `Endpoint` object. This one contains the `endpoint` method that accept our express callback. To be clear, the one we will pass to `app.get(callback)` in normal express use.
+
+Note that at the end of the function `endpoint` we return the `Route` via dot notation `.route`
+
+# Help methods from controller
+
+If you give a look to this row in the code above:
+
+```typescript
+const pservice = this.initService<AuthService>(new AuthService());
+```
+
+This method consent you to initialize a service with all environment and basic subservices (like database or filesystem) in it. You will understand better this in the Services Wiki page.
+
+Same for this code:
+
+```typescript
+const response: IStandardResponse<any> = initSR();
+```
+
+This code consent you to init the `StandardResponse` object that we'll use like response in all our endponts.
+It's a shortcut instead to initialize every time the object.
+
+````typescript
+if (!body.email || !REGEX_EMAIL.test(body.email)) return res.status(400).send(initSR({ Message: "Invalid email", Error: { Num: 400, Desc: "Bad Email" } }));
+
+if (!body.pwd) return res.status(400).send(initSR({ Message: "Invalid password", Error: { Num: 400, Desc: "Bad Password" } }));
+                       ```
+````
+
+You'll undestand better the 'StandardObject' in the dedicated page.
