@@ -1,7 +1,8 @@
-
 ## Controllers definition details
 
 Create a new controller to expose a new entity API it's quietly simple.
+
+## Naming a controller
 
 You need to add the controller into the _controllers_ folder and the file must follow this naming rule: _mycontroller_.**controller.ts**
 
@@ -17,9 +18,13 @@ export class AuthController extends Controller {
 }
 ```
 
+I suggest you to add the _Controller_ word to your classname, for example `OrderController`. This way you can avoid collision with other object (for example an `Order` object)
+
 **NOTE**: when you pass the `path` to the `super`, it must end **without** "/" :exclamation
 
 Where you get via dependency injection the app environment and you pass it to the super with the controller level routing path.
+
+## Route object and endpoints
 
 Now, the controller will be the entry point for your API. This happen via the classes' methods definition. The idea is that every method is an endpoint and return a `Route` object.
 
@@ -68,6 +73,8 @@ export class Route {
   }
 }
 ```
+
+## No endpoint methods
 
 If you want add a method that is not an endpoint you can do it put the `_` character before the method name, for example a built in common method is `_registerEndpoint` (we will see soon what this method do).
 
