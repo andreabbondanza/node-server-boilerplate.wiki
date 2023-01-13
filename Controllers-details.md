@@ -5,6 +5,7 @@ Create a new controller to expose a new entity API it's quietly simple.
 ## Naming a controller
 
 You need to add the controller into the _controllers_ folder and the file must follow this naming rule: _mycontroller_.**controller.ts**
+(details [here](https://github.com/andreabbondanza/node-server-boilerplate/wiki/Others) :thumbsup:)
 
 Your controller with all the endpoints will be _loaded and initialized automatically_.
 
