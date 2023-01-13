@@ -12,7 +12,7 @@ This is the wiki with the related documentation:
 4. [Controller docs](https://github.com/andreabbondanza/node-server-boilerplate/wiki/Controllers-details);
 5. [Services docs](); (WIP)
 6. [Standard Response](https://github.com/andreabbondanza/node-server-boilerplate/wiki/Standard-Response-Object);
-7. [Models](); (WIP)
+7. [Models](https://github.com/andreabbondanza/node-server-boilerplate/wiki/Models);
 8. [CommonHeaders](https://github.com/andreabbondanza/node-server-boilerplate/wiki/Common-Headers);
 9. [Other](https://github.com/andreabbondanza/node-server-boilerplate/wiki/Other)
 
