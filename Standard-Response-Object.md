@@ -133,3 +133,5 @@ Note that the `StandardResponse` is returned even for **status 500** error from 
 In the case of current inputs, we'll return the `LoginResponse` object into the `StandardResponse`.
 
 In everyone of these case, the client knows that it's waiting for a `StandardObject`.
+
+**NOTE**: You can find the `StandardResponse` also in the [middlewares](https://github.com/andreabbondanza/node-server-boilerplate/wiki/Middlewares)
