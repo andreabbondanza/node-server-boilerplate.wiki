@@ -14,6 +14,6 @@ This is the wiki with the related documentation:
 6. [Standard Response](https://github.com/andreabbondanza/node-server-boilerplate/wiki/Standard-Response-Object);
 7. [Models](); (WIP)
 8. [CommonHeaders](https://github.com/andreabbondanza/node-server-boilerplate/wiki/Common-Headers);
-9. [Other](https://github.com/andreabbondanza/node-server-boilerplate/wiki/Others)
+9. [Other](https://github.com/andreabbondanza/node-server-boilerplate/wiki/Other)
 
    The _CARRIAGES_ can be with you with :heart:
