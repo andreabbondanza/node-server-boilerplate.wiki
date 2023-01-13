@@ -1,4 +1,4 @@
-## Controllers definition details
+# Controllers definition details
 
 Create a new controller to expose a new entity API it's quietly simple.
 
