@@ -6,6 +6,8 @@ Create a new controller to expose a new entity API it's quietly simple.
 
 You need to add the controller into the _controllers_ folder and the file must follow this naming rule: _mycontroller_.**controller.ts**
 
+Your controller with all the endpoints will be _loaded and initialized automatically_.
+
 The controller must extends the `Controller` class to all the services (dbservices, logservices, whatever service you want) and it's also needed to execute the automatic build initialization.
 
 So you must do something like this:
@@ -28,7 +30,7 @@ Where you get via dependency injection the app environment and you pass it to th
 
 Now, the controller will be the entry point for your API. This happen via the classes' methods definition. The idea is that every method is an endpoint and return a `Route` object.
 
-**NOTE**: It's important that the endpoint returns the `Route` object. If not, it will cause `EXCEPTIONS` during the Routing middleware path's check.
+**NOTE**: It's important that the endpoint returns the `Route` object. If not, it will cause `EXCEPTIONS` during the Server Initialization.
 
 **Route Object:**
 
