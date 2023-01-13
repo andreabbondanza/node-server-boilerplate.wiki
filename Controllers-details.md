@@ -163,7 +163,7 @@ This function return an `Endpoint` object. This one contains the `endpoint` meth
 
 Note that at the end of the function `endpoint` we return the `Route` via dot notation `.route`
 
-# Help methods from controller
+## Help methods from controller
 
 If you give a look to this row in the code above:
 
