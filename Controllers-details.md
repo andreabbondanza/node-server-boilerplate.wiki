@@ -16,7 +16,7 @@ So you must do something like this:
 ```typescript
 export class AuthController extends Controller {
   public constructor(env: AppEnvironment) {
-    super(env, "public/auth");
+    super(env, "auth");
   }
 }
 ```
