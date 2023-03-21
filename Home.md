@@ -8,7 +8,7 @@ This is the wiki with the related documentation:
 
 0. [Environment and Scripts](https://github.com/andreabbondanza/node-server-boilerplate/wiki/Environment-Scripts);
 1. [Server docs](https://github.com/andreabbondanza/node-server-boilerplate/wiki/Server);
-2. [Configuration and Environment](); (WIP)
+2. [Configuration and Environment](https://github.com/andreabbondanza/node-server-boilerplate/wiki/Configuration); 
 3. [Middlewares docs](https://github.com/andreabbondanza/node-server-boilerplate/wiki/Middlewares);
 4. [Controller docs](https://github.com/andreabbondanza/node-server-boilerplate/wiki/Controllers-details);
 5. [Repository and Services docs](https://github.com/andreabbondanza/node-server-boilerplate/wiki/Services); 
