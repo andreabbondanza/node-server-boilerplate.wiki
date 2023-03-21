@@ -2,6 +2,8 @@
 
 ## Scripts
 
+## Development 
+
 To launch the server you can run the:
 
 ```bash
@@ -27,6 +29,19 @@ This command do:
 4. Copy the `dev-host.json` file in the destination folder;
 5. Changing the current working directory to dist;
 6. Run the server with __debug set to 1__.
+
+## Production 
+
+To launch the server you can run the:
+
+```bash
+yarn prod
+#or
+npm run prod
+```
+command
+
+This will launch the application with the _\_IS_DEVELOPMENT\__ constant on __false__, so it will load the `dev-host.json` file and will enable _logging_ and other dev utilities.
 
 in the package json you'll find this script:
 
