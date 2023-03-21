@@ -6,6 +6,7 @@ So I started to build this boilerplate to have a quick and structure system to u
 
 This is the wiki with the related documentation:
 
+0. [Environment and Scripts](https://github.com/andreabbondanza/node-server-boilerplate/wiki/Environment-Scripts);
 1. [Server docs](https://github.com/andreabbondanza/node-server-boilerplate/wiki/Server);
 2. [Configuration and Environment](); (WIP)
 3. [Middlewares docs](https://github.com/andreabbondanza/node-server-boilerplate/wiki/Middlewares);
