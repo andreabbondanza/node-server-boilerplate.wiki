@@ -10,7 +10,7 @@ This is the wiki with the related documentation:
 2. [Configuration and Environment](); (WIP)
 3. [Middlewares docs](https://github.com/andreabbondanza/node-server-boilerplate/wiki/Middlewares);
 4. [Controller docs](https://github.com/andreabbondanza/node-server-boilerplate/wiki/Controllers-details);
-5. [Repository and Services docs](); (WIP)
+5. [Repository and Services docs](https://github.com/andreabbondanza/node-server-boilerplate/wiki/Services)(); 
 6. [Standard Response](https://github.com/andreabbondanza/node-server-boilerplate/wiki/Standard-Response-Object);
 7. [Models](https://github.com/andreabbondanza/node-server-boilerplate/wiki/Models);
 8. [CommonHeaders](https://github.com/andreabbondanza/node-server-boilerplate/wiki/Common-Headers);
