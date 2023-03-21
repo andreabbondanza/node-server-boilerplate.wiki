@@ -6,13 +6,13 @@ I suggest you to follow this kind of naming convenction for the files:
 
 `filename`.`type`.`extension`
 
-:exclamation:NOTE: THIS KIND OF NAMING IS **OBLIGATORY** FOR **CONTROLLERS**:exclamation: check [here](https://github.com/andreabbondanza/node-server-boilerplate/wiki/Controllers-details) for the reason.
+:exclamation:NOTE: THIS KIND OF NAMING IS **OBLIGATORY** FOR **CONTROLLERS AND REPOSITORIES**:exclamation: check [here](https://github.com/andreabbondanza/node-server-boilerplate/wiki/Controllers-details) for the reason.
 
 For example, an `User` model should be: `User`.`model`.`ts`
 
 Another example is an interface: `IService`.`interface`.`ts`
 
-Remembering you that is **obligatory for controllers**, another example is: `Auth`.`controller`.`ts`
+Remembering you that is **obligatory for controllers and repositories**, another example is: `Auth`.`controller`.`ts` or `DBRepository.repository.ts`
 
 ## Routing methods into a controller
 
