@@ -164,6 +164,73 @@ This function return an `Endpoint` object. This one contains the `endpoint` meth
 
 Note that at the end of the function `endpoint` we return the `Route` via dot notation `.route`
 
+#### Endpoint handler
+
+You can also add an handler to the endpoint, for example:
+
+```typescript
+/**
+     * We are inside a Controller
+     * @returns
+     */
+    public getEmail(): Route
+    {
+      // we register the endpoint and return the Route Object
+        return this._registerEndpoint(
+            "/checkmail/:email",
+            ["public"]).handler(
+              (req,res) => {
+                console.log("I'm the handler");
+            }).endpoint(
+                async (req, res) =>
+                {
+                    const response: IStandardResponse<any> = initSR();
+                    try
+                    {
+                        const mail = req.params.email;
+                        const aservice = this.initService<AuthService>(new AuthService());
+                        const user = await aservice.getAuthByEmail(mail);
+                        if (user)
+                        {
+                            response.Message = "Email già presente";
+                            response.Data = true;
+                            res.send(response);
+                        }
+                        else
+                        {
+                            response.Data = false;
+                            res.status(200).send(response);
+                        }
+                    } catch (err)
+                    {
+                        this.log.fileLog(JSON.stringify(err));
+                        response.Error.Desc = (err as any).message;
+                        res.status(500).send(response);
+                    }
+                }).route;
+    }
+```
+
+This is very useful if you want to add some middleware to your endpoint. An example is the multipart-formdata middleware that we will see in the next section. In this example we will use the `connect-multiparty` [package](https://www.npmjs.com/package/connect-multiparty)
+
+```typescript
+/**
+     * We are inside a Controller
+     * @returns
+     */
+    public addFile(): Route
+    {
+       return this._registerEndpoint("/id/:id/allegato", ["public"], "post").handler((req, res, next) =>
+        {
+            console.log("I'm the handler")
+            next();
+        }).handler(multipart()).endpoint(
+            async (req, res) =>
+            {
+              ...
+            }).route;
+    }
+```
 ## Help methods from controller
 
 If you give a look to this row in the code above:
