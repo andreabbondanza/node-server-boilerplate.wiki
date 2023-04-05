@@ -96,3 +96,66 @@ As you can see in the code above, the `RouteMiddleware` execute these operations
 ## Log middleware
 
 I refuse to explain it :joy:
+
+
+## ApiKeyCheck middleware
+
+This middleware is used to check if the api key is valid. It's used when an endpoint is registered with the field `isApi` in the custom data.
+
+
+```typescript
+import { ParsedQs } from "qs";
+import { RequestHandler } from "express";
+import { ParamsDictionary } from "express-serve-static-core";
+import { getRoute, initSR } from "../common/Utils.common";
+import { AppEnvironment } from "../AppEnvironment";
+
+
+export function apiKeyCheckMiddleware(env: AppEnvironment): RequestHandler<ParamsDictionary, any, any, ParsedQs, Record<string, any>>
+{
+    return (req, res, next) =>
+    {
+        // if (/api\/v[0-9]+\/public/.test(req.path))
+        const path = getRoute(env.routes, req.path, req.method);
+        const response = initSR();
+        // the path exists
+        if (path !== null)
+        {
+            // check if it's api
+            if (path.custom["isApi"] === undefined)
+            {
+                next();
+            }
+            else
+            {
+                const apikey = req.headers["x-api-key"] as string;
+                if (env.configHost.app.apikey === apikey)
+                {
+                    next();
+                }
+                else
+                {
+                    response.Error.Desc = "Forbidden resource";
+                    response.Message = "You cannot access this resource";
+                    env.logger.debug("\n");
+                    // tutto il resto
+                    return res.status(401).send(response);
+                }
+
+
+                env.logger.debug("\n");
+            }
+        }
+        else
+        {
+            env.logger.debug("\n");
+            response.Error.Desc = "Page not found";
+            response.Message = "Url not found";
+            return res.status(404).send(response)
+        }
+
+    }
+}
+```
+
+As you can see, the middleware check if the path is an api path. If yes, it will check if the `x-api-key` header is valid. If not, it will return a **401 status**.
