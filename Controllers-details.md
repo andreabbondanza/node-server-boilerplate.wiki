@@ -164,7 +164,7 @@ This function return an `Endpoint` object. This one contains the `endpoint` meth
 
 Note that at the end of the function `endpoint` we return the `Route` via dot notation `.route`
 
-#### Endpoint handler
+#### Endpoint handler and Custom Data
 
 You can also add an handler to the endpoint, for example:
 
@@ -220,7 +220,7 @@ This is very useful if you want to add some middleware to your endpoint. An exam
      */
     public addFile(): Route
     {
-       return this._registerEndpoint("/id/:id/allegato", ["public"], "post").handler((req, res, next) =>
+       return this._registerEndpoint("/id/:id/allegato", ["public"], "post", {isApi: true}).handler((req, res, next) =>
         {
             console.log("I'm the handler")
             next();
@@ -231,6 +231,9 @@ This is very useful if you want to add some middleware to your endpoint. An exam
             }).route;
     }
 ```
+In this method you can see that we use the `handler` method twice. This is because we want to add two middlewares to our endpoint. You can also see the use of the custom data. This is an object that you can pass to the `_registerEndpoint` method. This object will be passed to the `Route` object and you can access it in the `Route` object via the `customData` property.
+
+
 ## Help methods from controller
 
 If you give a look to this row in the code above:
