@@ -178,10 +178,16 @@ You can also add an handler to the endpoint, for example:
       // we register the endpoint and return the Route Object
         return this._registerEndpoint(
             "/checkmail/:email",
-            ["public"]).handler(
-              (req,res) => {
-                console.log("I'm the handler");
-            }).endpoint(
+            ["public"])  
+            .handler((e: AppEnvironment) =>
+            {
+                return (req, res, next) =>
+                {
+                    console.log("This is an example of an handler");
+                    next();
+                }
+            }).
+            endpoint(
                 async (req, res) =>
                 {
                     const response: IStandardResponse<any> = initSR();
