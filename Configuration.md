@@ -8,10 +8,10 @@ The first one is loaded when the _\_IS_DEVELOPMENT\__ constant is on __true__, t
 
 ```json
 {
-    "server": {
+    "server": [{
         "host": "localhost",
         "port": 21117
-    },
+    }],
     "app": {
         "secret": "secret",
         "name": "Site Name",
