@@ -28,11 +28,11 @@ export class MYSqlRepository extends Repository
     {
         if (!this._connection)
             this._connection = await createConnection({
-                host: this._cfg.db.host,
-                user: this._cfg.db.usr,
-                password: this._cfg.db.pwd,
-                database: this._cfg.db.schema,
-                port: this._cfg.db.port
+                host: this._env.configHost.db.host,
+                user: this._env.configHost.db.usr,
+                password: this._env.configHost.db.pwd,
+                database: this._env.configHost.db.schema,
+                port: this._env.configHost.db.port
             });
         return this._connection;
     }
@@ -46,7 +46,7 @@ export class MYSqlRepository extends Repository
 }
 ```
 
-A repository to work must extend the base class `Repository`, this way the _constructor_ sign is compatible with the automatic initialized and it contains also the __app configurations__ and the __logger__.
+A repository to work must extend the base class `Repository`, this way the _constructor_ sign is compatible with the automatic initialized and it contains also the __App Environment__.
 
 ## Service
 
